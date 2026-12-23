@@ -1,0 +1,4 @@
+interface:
+  display_name: "试卷裁题与习题册编排"
+  short_description: "按教学范围裁剪历年试题，按知识点生成带答题卡和索引的习题册"
+  default_prompt: "请用 $exam-to-workbook 逐题裁剪我提供的试卷，按本学期的单元和知识点编成 A4 复习习题册。"
