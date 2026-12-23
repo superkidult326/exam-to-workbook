@@ -78,3 +78,7 @@ python skills/exam-to-workbook/scripts/build.py sample.json preview.pdf
 示例生成两页自编试卷和一份配套清单。脚本读取清单中的坐标进行裁图，输出文件名需使用新名称。处理自己的试卷时，先由 Codex 建立并核对清单。详见[字段说明和复核流程](skills/exam-to-workbook/SKILL.md)。
 
 </details>
+
+---
+
+小红书 **@孩孩小师** · [孩孩小师的教师工具箱](https://github.com/superkidult326/teacher-toolbox) · [看看语音登分](https://github.com/superkidult326/voice-gradebook)
