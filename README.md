@@ -1,7 +1,7 @@
 ![把历年试卷编成复习习题册](docs/science-cover-659a3163.png)
 
 <p align="center">
-  <a href="examples/workbook.pdf"><b>翻看 5 页样册</b></a>　 · 　
+  <a href="examples/science-sample.pdf"><b>翻看 5 页科学样册</b></a>　 · 　
   <a href="https://github.com/superkidult326/exam-to-workbook/archive/refs/heads/main.zip"><b>下载技能和示例</b></a>　 · 　
   <a href="docs/README.md">查看成品预览</a>
 </p>
@@ -14,9 +14,13 @@
 
 ## 一本习题册怎么用
 
-![自编数学样册中的目录、答题卡、正文与索引](docs/workbook-preview-e5b74e07.png)
+我给班里布置作业时，只要说一句「今天做知识点 02」。孩子在第 1 页目录里找到 **双放大镜的摆放、调距与组装顺序**，就知道从第 4 页开始，共做 4 题。
 
-比如今天布置 **知识点 02**，孩子翻到目录标出的第 3 页，完成第 005 至 012 题。老师讲评时，可以通过卷末索引查回原题。上图取自 12 道自编数学题，下面用科学课演示如何布置整理任务。
+![六年级科学公开版中的目录、答题卡、正文与跨页续题](docs/science-guide-02.png)
+
+第 4 页有 005、006、007 三题，翻页还有一道 008。做完后，孩子可以用第 3 页答题卡上的四个格子检查有没有漏题。
+
+[翻开科学复习册前 5 页](examples/science-sample.pdf) · 目录保留了全册 61 个知识点和原页码。
 
 ## 安装与使用
 

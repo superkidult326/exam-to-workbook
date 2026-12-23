@@ -1,11 +1,15 @@
-# 习题册预览
+# 六年级科学复习册 · 成品预览
 
-[翻看完整数学样册](../examples/workbook.pdf) · [查看裁题规则](../skills/exam-to-workbook/SKILL.md)
+[翻看 5 页科学样册](../examples/science-sample.pdf) · [查看裁题规则](../skills/exam-to-workbook/SKILL.md)
 
-## 目录、答题卡、正文与索引
+## 今天练习知识点 02
 
-![自编数学练习的四处页面细节](workbook-preview-e5b74e07.png)
+第 1 页目录里，知识点 02 是「双放大镜的摆放、调距与组装顺序」。右侧两个 4 分别表示 **共 4 题** 和 **从第 4 页开始**。
 
-## 六年级科学复习册
+![科学习题册中的目录、答题卡、第 005 题和跨页的第 008 题](science-guide-02.png)
 
-<p align="center"><img src="science.png" width="480" alt="科学复习册目录与水钟练习页"></p>
+第 4 页最上面的 004 属于上一个知识点。从蓝色小标题 02 开始做，翻到第 5 页做完 008，再对照第 3 页答题卡检查是否漏题。
+
+## 小红书封面
+
+<p align="center"><img src="science.png" width="480" alt="六年级科学复习册的目录与计量时间练习页"></p>
