@@ -3,7 +3,7 @@
 <p align="center">
   <a href="examples/workbook.pdf"><b>翻看 5 页样册</b></a>　 · 　
   <a href="https://github.com/superkidult326/exam-to-workbook/archive/refs/heads/main.zip"><b>下载技能和示例</b></a>　 · 　
-  <a href="skills/exam-to-workbook/SKILL.md">查看裁题规则</a>
+  <a href="docs/README.md">查看成品预览</a>
 </p>
 
 教材换了，往年的整套卷子里，哪些题还能用？
@@ -18,7 +18,7 @@
 
 比如今天布置 **知识点 02**，孩子翻到目录标出的第 3 页，完成第 005 至 012 题。老师讲评时，可以通过卷末索引查回原题。上图取自 12 道自编数学题，下面用科学课演示如何布置整理任务。
 
-## 第一次用，复制这两段话
+## 安装与使用
 
 **先安装一次。** [下载并解压项目](https://github.com/superkidult326/exam-to-workbook/archive/refs/heads/main.zip)，在 Codex 中打开解压后的文件夹，发送这段话。
 
