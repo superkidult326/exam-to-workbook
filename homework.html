@@ -1,0 +1,409 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>作业发群助手 · Exam to Workbook</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f7fc;color:#153554;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;--blue:#0056a8;--line:#d6e5f2}header{background:linear-gradient(90deg,#004b99,#009ee1,#62cdf4) top/100% 4px no-repeat,white;color:#004b99;border-bottom:1px solid #d6e5f2}header>div,main{max-width:1160px;margin:auto;padding:0 26px}header>div,.row,.bar{display:flex;align-items:center;gap:12px}.bar{justify-content:space-between}header>div{height:76px}header b{font-size:21px;letter-spacing:1px}header small{margin-left:auto;color:#476f94}main{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;margin:26px auto 60px;align-items:start}section,aside{background:white;border:1px solid var(--line);border-radius:18px;padding:23px;margin-bottom:16px;box-shadow:0 4px 12px #004b9904}aside{position:sticky;top:15px;overflow:auto;max-height:calc(100vh - 30px)}h2{margin:0;font-size:18px;display:flex;align-items:center;gap:10px}h2 span{color:var(--blue);font-size:13px;background:#e0f3ff;padding:2px 8px;border-radius:8px}small,.hint{font-size:13px;color:#516e8a}.hint{margin-top:7px}button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #c6d9ec;border-radius:9px;padding:8px 12px;min-width:0}input,textarea,select{width:100%;outline-color:#008fd3}button,select,summary,label{cursor:pointer}button{font-weight:600;white-space:nowrap}button:hover{border-color:var(--blue);background:#e5f4ff}button.active,.primary,.primary:hover{background:var(--blue);color:white;border-color:var(--blue)}button:disabled{opacity:.45;cursor:default}.tabs{display:flex;background:#eaf2fa;border-radius:11px;padding:4px;gap:3px}.tabs button{flex:1;padding:6px 9px;background:transparent;border:0;font-size:14px}.tabs .active{background:white;color:#0056a8;box-shadow:0 1px 5px #004b9221}#grades{flex:1}.sp{margin-top:16px}.link{color:var(--blue);border:none;font-size:13px;padding:3px 5px}.range select{width:115px;flex-shrink:0}.range{gap:8px}summary{color:var(--blue);font-size:14px}#list>div{display:grid;grid-template-columns:27px 1fr auto;gap:5px;font-size:14px;padding:5px 0;border-bottom:1px solid #eaf2fa}#list b{font-weight:500;color:#44769f}#list{margin-top:8px}#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:14px}#grid label{display:flex;align-items:center;background:#eff6fd;border-radius:7px;padding-left:7px;font-size:13px;color:#486b8e;gap:5px}#grid input{padding:5px 3px;text-align:center;border-radius:6px;font-size:15px;color:#123f70}#grid input:not(:placeholder-shown){background:#eaf7ff;border-color:#8dc9ef}textarea{display:block;resize:vertical}#notice{background:#f3f9ff;padding:18px;font-size:16px;line-height:1.85;border-color:#d5e8f9;min-height:240px}input[type=checkbox]{width:auto;accent-color:var(--blue)}.check{font-size:14px}.actions>*{flex:1}.tag{color:#005c9e;background:#e3f5ff;border-radius:15px;padding:3px 10px;font-size:12px;font-weight:600}#pics,#thumbs{display:flex;gap:8px;flex-wrap:wrap}img{width:86px;height:76px;object-fit:contain;border-radius:6px;background:#eaf3fb;display:block}#pics button{padding:4px;font-size:12px}#thumbs img{width:100%;height:auto;max-height:240px}#thumbs{max-height:260px;overflow:auto}#thumbs:empty,#pics:empty,[hidden]{display:none!important}#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#063d77;color:#fff;padding:10px 22px;border-radius:12px;z-index:5;width:max-content;max-width:94%}.bad,#error{color:#b44222}#error{font-size:14px}.rule{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}#upload{width:100%;border-style:dashed;background:#f7fbff;color:#365f87;font-size:14px;padding:14px}#upload:hover{background:#eaf6ff}#restore{font-size:13px}#total{font-variant-numeric:tabular-nums}
+@media(max-width:840px){main{display:block;max-width:660px;padding:0 12px;margin:14px auto}aside{max-height:none;position:static}section,aside{padding:16px}header>div{height:64px;padding:0 16px;gap:7px}header b{font-size:17px}header small{font-size:11px}.tabs button{padding:7px 4px}.row{gap:6px}#grid{grid-template-columns:repeat(4,1fr)}.range select{width:98px}button{padding:8px}.range input{padding:8px}.check{font-size:13px}}
+.dates label{white-space:nowrap;font-size:14px;color:#365f87}.dates select{flex:1;padding:8px}.dates{margin-top:12px}
+header>div{height:76px}header svg{flex:none}header b{letter-spacing:0}header small{white-space:nowrap}button:focus-visible{outline:2px solid #009ee1;outline-offset:2px}
+#books{flex:1}#catalog{white-space:pre;overflow:auto;font-size:14px}#mapMsg{color:#ad381b}
+@media(max-width:520px){header b{font-size:16px}header>div{height:64px}header svg{width:30px}#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#fields{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#fields button{font-size:13px;padding:3px 8px;background:#eff7ff;color:#0056a8}
+#custom{background:#f7fbff;padding:12px;border-radius:10px}#template{font-size:14px;line-height:1.65;padding:9px}#custom .bar{flex-wrap:wrap;gap:5px}#custom button{font-size:13px}
+#downloads{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#downloads button{font-size:13px;padding:6px 10px}
+#catalog{margin:9px 0}#mapMsg{overflow-wrap:anywhere}#applyMap{font-size:14px}#mapping summary{font-weight:600}#fields button{padding:4px 7px}
+</style>
+<header><div><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0056a8"/><path d="M9 12h22v15H19l-6 5v-5H9z" fill="white"/><path d="M14 19l4 4 8-8" stroke="#008cc9" stroke-width="2.6" fill="none"/></svg><b>作业发群助手</b><small id="saved">本地使用</small></div></header>
+<main><div>
+<section><div class="bar"><h2><span>01</span>今天练什么</h2></div>
+<div class="row sp"><select id="books" aria-label="习题册"></select><button id="newBook">＋ 新建</button><button id="rename" class="link">改名</button></div>
+<details class="sp" id="mapping"><summary id="mapTitle">设置知识点目录（可选）</summary>
+<div id="downloads"><button id="xlsxBtn">下载 Excel 模板</button><button id="csvBtn">下载 CSV 模板</button><button id="pickMap" class="primary">上传识别</button></div>
+<input id="mapFile" type="file" accept=".xlsx,.csv" hidden>
+<p class="hint">替换模板中的示例再上传。读取首张工作表，单元可留空，单题的起止题号填同一个数。支持 .xlsx 和 .csv，最大 5 MB。</p>
+<div class="hint">下方可预览或直接粘贴。每行依次填编号、题号、名称，末尾可用 Tab 键分隔单元。保存后生效。</div>
+<textarea id="catalog" rows="4" aria-label="知识点目录" placeholder="01 1-4 基础练习&#10;02 5-8 综合应用"></textarea>
+<div class="bar"><small id="mapMsg" role="status"></small><button id="applyMap">保存目录</button></div></details>
+<div class="row sp dates"><label for="month">作业日期</label><select id="month" aria-label="月份"></select><select id="dateNum" aria-label="日期"></select><button class="link" id="today">今天</button></div>
+<div class="row sp range"><select id="mode" aria-label="选择方式"><option value="k">知识点</option><option value="q">正文题号</option></select><input id="range" placeholder="如 1-5、8" aria-label="知识点或题号范围"></div>
+<div id="error"></div><div class="hint" id="tips"></div>
+<details class="rule" open><summary id="total"></summary><div id="list"></div></details></section>
+<section><div class="bar"><h2><span>02</span>参考答案 <small id="count"></small></h2><button class="link" id="batch">批量填写</button></div>
+<div id="bulk" class="sp" hidden><textarea id="seq" rows="3" placeholder="按顺序粘贴 ABCD、A B C D 或每行一个答案。用 * 跳过一题。"></textarea><div class="bar"><small>从当前范围第一题开始，覆盖对应答案。</small><button id="apply">填入</button></div></div>
+<div id="grid"></div><div class="hint">按题号自动记住答案。长答案也可直接填，按回车跳到下一题。</div></section>
+<section><h2><span>03</span>重难点简析与配图 <small>选填</small></h2>
+<textarea class="sp" id="note" rows="3" placeholder="例如：第 8 题，圈出题干中的关键词，再检查答案。"></textarea>
+<button class="sp" id="upload">＋ 添加答案截图或讲题图片</button><input type="file" id="file" accept="image/*" multiple hidden>
+<div id="pics" class="sp"></div><div class="hint">支持直接粘贴截图或拖入多张图片。点击缩略图可移除。</div></section>
+</div><aside><div class="bar"><h2>家长群文案</h2><button class="link" id="settings">设置模板</button></div>
+<div id="custom" class="sp" hidden>
+<b>文案模板</b><div class="hint">当前习题册单独保存。点击下方字段插入光标处，发布时自动替换。没有答案或简析时，对应段落自动隐藏。</div>
+<div id="fields"></div>
+<textarea id="template" rows="9" aria-label="文案模板"></textarea>
+<div class="bar sp"><button id="default" class="link">恢复默认模板</button><div class="row"><button id="cancel">取消</button><button class="primary" id="use">保存并应用</button></div></div>
+</div>
+<div class="row sp"><label class="check"><input type="checkbox" id="names"> 展开知识点名称</label><label class="check"><input type="checkbox" id="inline" checked> 答案放入文案</label></div>
+<textarea id="notice" placeholder="输入知识点编号或正文题号后，文案会在这里生成。" class="sp" aria-label="家长群文案"></textarea>
+<div class="bar"><small id="status"></small><button class="link" id="previous" hidden>找回旧文案</button><button class="link" id="restore">重新生成</button></div>
+<div class="row actions sp"><button class="primary" id="copy">复制文案</button><button id="txt">保存 TXT</button></div>
+<div class="rule"><div class="bar"><b>配图导出</b><small id="num"></small></div><div id="thumbs" class="sp"></div>
+<div class="row actions sp"><button id="ans">答案讲解图</button><button id="poster">整条消息长图</button></div>
+<div class="hint" id="help"></div></div>
+<details class="rule"><summary>本机保存与备份</summary><p class="hint">答案按习题册和正文题号保存，每本册子保留一份当前草稿，修改日期不会清空内容。编辑文案后，调整范围、答案或讲解会重新生成文案。换电脑、移动文件或清理浏览器前请导出备份。</p><div class="row"><button id="backup">导出备份</button><button id="load">恢复备份</button><input type="file" id="json" accept=".json" hidden></div></details></aside></main><div id="toast" hidden role="status"></div>
+<script>
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0'),arr=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
+let g='b1',S={books:{b1:{title:'今日练习',map:''}},days:{},answers:{}},db,key,qs=[],ks=[],doc,bank,tid,valid=false,lock=false
+function say(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tid);tid=setTimeout(()=>$('toast').hidden=true,3200)}
+function save(){S.last=g;if(!db)return;$('saved').textContent='正在保存…';try{const tx=db.transaction('daily','readwrite');tx.objectStore('daily').put(S,'all');tx.oncomplete=()=>$('saved').textContent='已保存到本机';tx.onabort=fail}catch{fail()}}
+function fail(){$('saved').textContent='未保存，请导出备份'}
+function group(nums,format=String){let s=[];for(let i=0;i<nums.length;i++){let a=nums[i];while(nums[i+1]===nums[i]+1)i++;s.push(format(a)+(a===nums[i]?'':'—'+format(nums[i])))}return s.join('、')}
+let topics=[]
+function parseMap(text){
+ const result=[],used=new Set()
+ for(const [idx,line] of text.split(/\r?\n/).entries()){
+  if(!line.trim())continue
+  const m=line.trim().match(/^(\d+)\s+(\d+)(?:\s*[-—–~～至]\s*(\d+))?\s+(.+)$/)
+  const i=+m?.[1],a=+m?.[2],b=+(m?.[3]||a)
+  if(!m||i<1||i>9999||a<1||b<a||b>9999||used.has(i)||a<=(result.at(-1)?.b||0))throw Error('第 '+(idx+1)+' 行有误，请按题号递增，编号和范围不能重复。')
+  used.add(i);const [t,u='']=m[4].split('\t').map(s=>s.trim());result.push({i,a,b,t,u:u.replace(/^《|》$/g,'')})
+ }
+ return result
+}
+const csvSample='知识点编号,单元,知识点名称,起始题号,结束题号\r\n01,第一单元,基础练习,1,4\r\n02,第一单元,综合应用,5,8\r\n03,第二单元,易错题巩固,9,12\r\n'
+$('csvBtn').onclick=()=>download(new Blob(['\uFEFF',csvSample],{type:'text/csv;charset=utf-8'}),'知识点目录模板.csv')
+$('xlsxBtn').onclick=()=>download(new Blob([Uint8Array.from(atob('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'),v=>v.charCodeAt(0))],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'知识点目录模板.xlsx')
+function csvRows(text){
+ text=text.replace(/^\ufeff/,'').replace(/\r\n?/g,'\n')
+ let sep=text.split('\n')[0].includes('\t')?'\t':',',rows=[],row=[],field='',quote=false
+ for(let i=0;i<=text.length;i++){
+  let c=text[i]??'\n'
+  if(c==='"'&&(quote||!field)){
+   if(quote&&text[i+1]==='"'){field+='"';i++}else quote=!quote
+  }else if(!quote&&(c===sep||c==='\n')){
+   row.push(field.trim());field=''
+   if(c==='\n'){rows.push(row);row=[]}
+  }else field+=c
+ }
+ if(quote)throw Error('CSV 的引号未闭合，请检查表格。')
+ return rows
+}
+function normalizeRows(raw){
+ const rows=raw.map(r=>Array.from(r,x=>String(x??'').trim()))
+ const h=rows.findIndex(r=>r.some(Boolean))
+ if(h<0)throw Error('目录为空。')
+ const header=rows[h].map(x=>x.replace(/\s|[（(]选填[）)]/g,''))
+ const find=(...names)=>header.findIndex(x=>names.includes(x))
+ const id=find('知识点编号','编号','序号','知识点序号'),unit=find('单元','单元名称','所属单元'),name=find('知识点名称','知识点','名称'),start=find('起始题号','开始题号','起始题'),end=find('结束题号','截止题号','结束题'),span=find('正文题号','题号','题号范围')
+ const titled=id>=0
+ if(titled&&(name<0||start<0&&span<0))throw Error('表头不完整，请使用下载的模板。')
+ let text=[]
+ for(let j=h+Number(titled);j<rows.length;j++){
+  let row=rows[j];if(!row.some(Boolean))continue
+  while(row.length&&!row.at(-1))row.pop()
+  const [i,u,t,a,b]=titled?[row[id],row[unit],row[name],row[start>=0?start:span],row[end]]:
+   row.length===5?row:row.length===4?[row[0],'',row[1],row[2],row[3]]:[row[0],'',row[2],row[1]]
+  if(!i||!t||!a||/[\n\r\t]/.test(t+(u||''))||!/^\d+$/.test(i)||!/^\d+(?:\s*[-—–至~～]\s*\d+)?$/.test(a)||b&&!/^\d+$/.test(b))throw Error('第 '+(j+1)+' 行有误，请检查编号、名称和题号。')
+  text.push(pad(+i)+' '+a+(b&&b!==a?'-'+b:'')+' '+t+(u?'\t'+u:''))
+ }
+ if(!text.length)throw Error('未找到数据行。')
+ return text.join('\n')
+}
+// Read only the workbook, first worksheet and shared strings. Do not execute formulas.
+async function excelRows(buf){
+ const view=new DataView(buf),u16=p=>view.getUint16(p,true),u32=p=>view.getUint32(p,true),dec=new TextDecoder()
+ let e=buf.byteLength-22
+ while(e>=0&&u32(e)!==0x06054b50)e--
+ if(e<0||u16(e+10)>2000)throw Error('无法读取工作簿，请另存为 .xlsx 或 CSV。')
+ const files=new Map()
+ for(let c=u16(e+10),p=u32(e+16);c--;){
+  if(u32(p)!==0x02014b50)throw Error('工作簿文件损坏。')
+  const len=u16(p+28)
+  files.set(dec.decode(new Uint8Array(buf,p+46,len)),p)
+  p+=46+len+u16(p+30)+u16(p+32)
+ }
+ const all=(n,k)=>Array.from(n.getElementsByTagNameNS('*',k))
+ async function xml(path){
+  const p=files.get(path),limit=8*1024*1024
+  if(p==null||u32(p+24)>limit||u16(p+8)&1)throw Error('文件缺少工作表、已加密或内容过大。')
+  let off=u32(p+42),start=off+30+u16(off+26)+u16(off+28)
+  let bytes=new Uint8Array(buf,start,u32(p+20)),str=''
+  if(u16(p+10)===8){
+   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader()
+   let size=0,parts=[]
+   while(true){let {done,value}=await stream.read();if(done)break
+    size+=value.length;if(size>limit){await stream.cancel();throw Error('工作表过大，请只保留目录内容。')}parts.push(value)}
+   str=await new Blob(parts).text()
+  }else if(!u16(p+10)&&bytes.length<=limit)str=dec.decode(bytes)
+  if(!str||/<!DOCTYPE/i.test(str))throw Error('工作表格式不支持。')
+  let root=new DOMParser().parseFromString(str,'application/xml')
+  if(all(root,'parsererror').length)throw Error('无法读取工作表。')
+  return root
+ }
+ const wb=await xml('xl/workbook.xml'),rel=await xml('xl/_rels/workbook.xml.rels')
+ const sheet=all(wb,'sheet')[0],rid=sheet?.getAttribute('r:id')||sheet?.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')
+ const path=all(rel,'Relationship').find(r=>r.getAttribute('Id')===rid)?.getAttribute('Target')
+ if(!path)throw Error('找不到第一张工作表。')
+ const ws=await xml(path.startsWith('/')?path.slice(1):'xl/'+path.replace(/^\.\//,''))
+ const rich=n=>all(n,'t').map(t=>t.textContent).join('')
+ const strings=files.has('xl/sharedStrings.xml')?all(await xml('xl/sharedStrings.xml'),'si').map(rich):[]
+ const rows=[]
+ for(const r of all(ws,'row')){
+  let cells=[]
+  for(const cell of all(r,'c')){
+   const ref=cell.getAttribute('r')||'',idx=ref?ref.charCodeAt(0)-65:cells.length
+   if(idx<0||idx>25||/^[A-Z]{2}/.test(ref))continue
+   const type=cell.getAttribute('t'),v=all(cell,'v')[0]?.textContent??''
+   if(all(cell,'f').length)throw Error('请把 '+ref+' 的公式粘贴为数值再导入。')
+   cells[idx]=type==='s'?strings[+v]:type==='inlineStr'?rich(cell):v
+  }
+  rows.push(cells)
+ }
+ return rows
+}
+$('pickMap').onclick=()=>$('mapFile').click()
+$('mapFile').onchange=async e=>{
+ const file=e.target.files[0],book=g;e.target.value=''
+ if(!file)return
+ const msg=$('mapMsg')
+ try{
+  if(file.size>5242880)throw Error('请选择小于 5 MB 的目录文件。')
+  $('pickMap').disabled=true;msg.textContent='正在识别…'
+  let raw,buf=await file.arrayBuffer()
+  if(/\.xlsx$/i.test(file.name))raw=await excelRows(buf)
+  else if(/\.csv$/i.test(file.name)){
+   let text
+   try{text=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{text=new TextDecoder('gb18030').decode(buf)}
+   raw=csvRows(text)
+  }else throw Error('请选择 .xlsx 或 .csv 文件。')
+  const text=normalizeRows(raw),list=parseMap(text)
+  if(g!==book)return
+  $('catalog').value=text
+  msg.textContent='已识别 '+list.length+' 个知识点，共 '+list.reduce((s,k)=>s+k.b-k.a+1,0)+' 题。核对后保存。'
+  msg.style.color='#0056a8'
+ }catch(err){if(book===g){msg.style.color='';msg.textContent=err instanceof RangeError||err instanceof TypeError?'无法读取，请另存为 CSV 后重试。':err.message}}
+ finally{$('pickMap').disabled=false}
+}
+
+function init(){
+ key=g
+ $('custom').hidden=true
+ doc=S.days[g]??={m:'q',r:'',note:'',pics:[],inline:true,names:false};bank=S.answers[g]??={}
+ $('books').replaceChildren()
+ for(let [id,b] of Object.entries(S.books))$('books').add(new Option(b.title,id))
+ $('books').value=g
+ $('mapping').open=false
+ $('catalog').value=S.books[g].map
+ topics=parseMap(S.books[g].map)
+ $('mapMsg').style.color='';$('mapMsg').textContent=''
+ $('mapTitle').textContent=topics.length?'知识点目录 · '+topics.length+' 组（编辑）':'设置知识点目录（可选）'
+ $('names').disabled=!topics.length
+ $('mode').options[0].disabled=!topics.length
+ if(!topics.length)doc.m='q'
+ $('mode').value=doc.m;$('range').value=doc.r;$('note').value=doc.note;$('names').checked=doc.names;$('inline').checked=doc.inline
+ renderPics();range(true)
+}
+function range(keep=false){
+ let kp=doc.m==='k',max=9999,set=new Set()
+ $('tips').textContent=kp?'输入目录中的编号，如 01-03、05。':'输入正文题号，如 1-5、8。每次最多 300 题。'
+ valid=false
+ try{
+ let r=doc.r.trim().replace(/[０-９]/g,x=>String.fromCharCode(x.charCodeAt(0)-65248)).replace(/\s*(?:至|到|[～~—–－-]+)\s*/g,'-')
+ for(let piece of r.split(/[,，、;；\s]+/)){if(!/^\d+(-\d+)?$/.test(piece))throw 0;let [a,b=a]=piece.split('-').map(Number);if(a<1||b>max||b<a)throw 0;arr(a,b).forEach(n=>set.add(n))}
+ ks=topics.filter(k=>kp?set.has(k.i):[...set].some(q=>q>=k.a&&q<=k.b))
+ if(kp&&ks.length!==set.size)throw Error('有编号未收录，请核对知识点目录。')
+ qs=kp?ks.flatMap(k=>arr(k.a,k.b)):[...set].sort((a,b)=>a-b)
+ if(qs.length>300)throw Error('一次最多 300 题，请分批填写。')
+ valid=true;$('error').textContent=''
+ }catch(e){qs=[];ks=[];$('error').textContent=doc.r.trim()?e.message||'请输入 1 至 9999 之间的编号，范围从小到大。':''}
+ for(let id of ['copy','txt','poster','batch','apply','restore','notice'])$(id).disabled=!valid
+ $('total').textContent=valid?(ks.length?ks.length+' 个知识点 · ':'')+'第 '+group(qs)+' 题（共 '+qs.length+' 题）':'请输入知识点编号或正文题号'
+ $('list').replaceChildren();$('grid').replaceChildren();$('seq').value=''
+ for(let k of ks){let el=document.createElement('div');for(let [tag,txt] of [['b',pad(k.i)],['span',(k.u?'《'+k.u+'》 ':'')+k.t],['small',group(qs.filter(q=>q>=k.a&&q<=k.b))+' 题']]){let child=document.createElement(tag);child.textContent=txt;el.append(child)}$('list').append(el)}
+ for(let n of qs){let l=document.createElement('label');l.textContent=n;let i=document.createElement('input');i.placeholder=' ';i.value=bank[n]||'';i.setAttribute('aria-label','第'+n+'题答案');i.oninput=()=>{bank[n]=i.value.trim();update()};i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)l.nextElementSibling?.querySelector('input').focus()};l.append(i);$('grid').append(l)}
+ update(keep)
+}
+function answers(){
+ let lines=[],buf=[];function flush(){if(buf.length)lines.push(buf.join('　'));buf=[]}
+ for(let n of qs){let a=bank[n];if(!a)continue;if(a.length>4||buf.length>=5)flush();buf.push(n+'. '+a);if(a.length>4)flush()}flush();return lines.join('\n')
+}
+const divider='————————'
+let monthNum,dateNum
+function setDate(m,d){
+ monthNum=+m
+ const max=[0,31,29,31,30,31,30,31,31,30,31,30,31][monthNum]
+ dateNum=Math.min(+d,max)
+ $('month').value=monthNum
+ $('dateNum').replaceChildren()
+ for(let i=1;i<=max;i++)$('dateNum').add(new Option(i+'日',i))
+ $('dateNum').value=dateNum
+ if(doc)update(true)
+}
+function today(){let now=new Date();setDate(now.getMonth()+1,now.getDate())}
+for(let i=1;i<=12;i++)$('month').add(new Option(i+'月',i))
+$('month').onchange=e=>setDate(e.target.value,dateNum)
+$('dateNum').onchange=e=>setDate(monthNum,e.target.value)
+$('today').onclick=today
+today()
+const defaultTemplate=`【期末复习｜{日期}】
+今日作业：{单元} 知识点{知识点}（第{题号}题）
+{知识点名称}
+————————
+参考答案
+{答案}
+
+重难点简析
+{简析}`
+const tags=['日期','单元','知识点','题号','答案','简析','习题册','题量','知识点名称']
+function label(){return '【期末复习｜'+monthNum+'月'+dateNum+'日】'}
+function answerTitle(){return divider+'\n'+(qs.every(q=>bank[q])?'参考答案':'部分参考答案')}
+function extra(){return [answers()?answerTitle()+'\n'+answers():'',doc.note.trim()?'重难点简析\n'+doc.note.trim():''].filter(Boolean).join('\n\n')}
+function compose(inline=doc.inline){
+ const a=answers(),note=doc.note.trim()
+ const values={'日期':monthNum+'月'+dateNum+'日','单元':[...new Set(ks.map(k=>k.u).filter(Boolean))].map(u=>'《'+u+'》').join('、'),'知识点':group(ks.map(k=>k.i).sort((a,b)=>a-b),pad),'题号':group(qs),'题量':qs.length,'习题册':S.books[g].title,'知识点名称':doc.names?ks.map(k=>pad(k.i)+' '+k.t).join('\n'):'','答案':inline?a:a?'见配图。':'','简析':note}
+ let lines=(S.books[g].template||defaultTemplate).split('\n')
+ for(let i=0;i<lines.length;i++){
+  if(!values['单元'])lines[i]=lines[i].replace(/\{单元\} ?/g,'')
+  if(!ks.length)lines[i]=lines[i].replace(/(?:知识点)?\{知识点\}/g,'').replace('（第{题号}题）','第{题号}题')
+  let key=lines[i].trim()
+  if(!a&&key.includes('{答案}')){
+   let j=i-1
+   if(/^(部分)?参考答案[：:]?$/.test(lines[j]?.trim()))lines[j--]=''
+   if(/^[-—─]+$/.test(lines[j]?.trim()))lines[j]=''
+   lines[i]=''
+  }
+  if(!note&&key.includes('{简析}')){
+   if(/^重难点简析[：:]?$/.test(lines[i-1]?.trim()))lines[i-1]=''
+   lines[i]=''
+  }
+  if(key==='参考答案'&&a&&!qs.every(q=>bank[q]))lines[i]='部分参考答案'
+ }
+ return lines.filter(l=>l.trim()!=='{知识点名称}'||doc.names).join('\n').replace(/\{([^{}\n]+)\}/g,(match,name)=>Object.hasOwn(values,name)?values[name]:match).replace(/\n{3,}/g,'\n\n').trim()
+}
+for(let name of tags){
+ let button=document.createElement('button');button.textContent=name
+ button.onclick=()=>{let t=$('template');t.setRangeText('{'+name+'}',t.selectionStart,t.selectionEnd,'end');t.focus()}
+ $('fields').append(button)
+}
+$('settings').onclick=()=>{$('custom').hidden=false;$('template').value=S.books[g].template||defaultTemplate;$('template').focus()}
+$('cancel').onclick=()=>{$('custom').hidden=true}
+$('default').onclick=()=>{$('template').value=defaultTemplate}
+$('use').onclick=()=>{
+ let text=$('template').value.trim()
+ if(!text)return say('请填写文案模板')
+ for(let [,name] of text.matchAll(/\{([^{}\n]+)\}/g))if(!tags.includes(name))return say('请检查字段：'+name)
+ S.books[g].template=text
+ if(doc.edit)doc.previousEdit=doc.edit;delete doc.edit
+ $('custom').hidden=true;update();say('当前习题册的模板已保存')
+}
+function update(keep=false){
+ if(!keep)delete doc.edit
+ else if(typeof doc.edit==='string'){
+  if(!doc.templateVersion){doc.previousEdit=doc.edit;delete doc.edit}
+  else if(doc.editDate)doc.edit=doc.edit.replace(doc.editDate,monthNum+'月'+dateNum+'日')
+ }
+ doc.templateVersion=1;doc.editDate=monthNum+'月'+dateNum+'日'
+ $('previous').hidden=!doc.previousEdit
+ let m=qs.filter(n=>bank[n]).length
+ $('count').textContent=m+' / '+qs.length+' 题';$('ans').disabled=!valid||!(m||doc.pics.length||doc.note.trim())
+ $('notice').value=valid?(doc.edit??compose()):''
+ $('num').textContent=doc.pics.length+' 张附件'
+ $('help').textContent='复制只含文字。答案讲解图包含所填答案、讲解和附件。整条消息长图包含文案、附件和未放入文案的答案。'
+ info();save()
+}
+function info(){let missing=qs.filter(n=>!bank[n]).length;$('status').textContent=$('notice').value.length+' 字'+(missing?' · '+missing+' 题未填答案':'');$('notice').style.height='auto';$('notice').style.height=Math.min(435,$('notice').scrollHeight+5)+'px'}
+$('books').onchange=e=>{g=e.target.value;init()}
+function nameBook(create){
+ let title=prompt('输入习题册或班级名称（最多 32 字）',create?'':S.books[g].title)?.trim()
+ if(!title)return
+ if(title.length>32||Object.entries(S.books).some(([id,b])=>(create||id!==g)&&b.title===title))return say('请换一个不重复的名称，最多 32 字。')
+ if(create){g='b'+(Math.max(...Object.keys(S.books).map(k=>+k.slice(1)))+1);S.books[g]={title,map:''}}
+ else S.books[g].title=title
+ init()
+}
+$('newBook').onclick=()=>nameBook(true)
+$('rename').onclick=()=>nameBook(false)
+$('applyMap').onclick=()=>{
+ try{let text=$('catalog').value.trim();if(/^知识点编号[\t,]/.test(text))text=normalizeRows(csvRows(text));parseMap(text)
+ S.books[g].map=text
+ if(doc.m==='k'){doc.r=group(qs);doc.m='q'}
+ delete doc.edit;init();say(text?'已保存，可按知识点选择练习':'已清空目录')
+ }catch(e){$('mapMsg').style.color='';$('mapMsg').textContent=e.message}
+}
+$('mode').onchange=e=>{doc.m=e.target.value;doc.r=doc.m==='q'?group(qs):group(ks.map(k=>k.i),pad);$('range').value=doc.r;range();$('range').select()}
+$('range').oninput=e=>{doc.r=e.target.value;range()}
+$('batch').onclick=()=>{$('bulk').hidden=!$('bulk').hidden;if(!$('bulk').hidden)$('seq').focus()}
+$('apply').onclick=()=>{
+ let s=$('seq').value.trim();if(!s)return
+ let v=s.includes('\n')?s.split(/\r?\n/).map(x=>x.trim()||'*'):s.split(/[\s,，、；;]+/)
+ if(v.length===1&&/^[a-fA-F√×✓✗对错*]+$/.test(s))v=[...s.toUpperCase()]
+ if(v.length>qs.length)return say('答案多于当前题数，请检查后再填。')
+ if(v.some((a,i)=>a!=='*'&&bank[qs[i]]&&a!==bank[qs[i]])&&!confirm('将替换已有答案，继续吗？'))return
+ v.forEach((a,i)=>{if(a!=='*')bank[qs[i]]=a});
+ $('bulk').hidden=true;range();say('已填入 '+v.filter(a=>a!=='*').length+' 题')
+}
+$('note').oninput=e=>{doc.note=e.target.value;update()}
+for(let k of ['names','inline'])$(k).onchange=e=>{doc[k]=e.target.checked;update()}
+$('notice').oninput=e=>{doc.edit=e.target.value;info();save()}
+$('previous').onclick=()=>{doc.edit=doc.previousEdit;delete doc.previousEdit;update(true)}
+$('restore').onclick=()=>update()
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('notice').value);say('已复制文案')}catch{$('notice').select();say(document.execCommand('copy')?'已复制文案':'已选中文案，请手动复制')}}
+function download(blob,name){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('txt').onclick=()=>download(new Blob(['\uFEFF',$('notice').value],{type:'text/plain;charset=utf-8'}),label()+'.txt')
+function renderPics(){
+ $('pics').replaceChildren();$('thumbs').replaceChildren()
+ doc.pics.forEach((src,i)=>{let im=new Image();im.src=src;let b=document.createElement('button');b.append(im,'移除 '+(i+1));b.onclick=()=>{doc.pics.splice(i,1);renderPics();update()};$('pics').append(b);$('thumbs').append(im.cloneNode())})
+}
+async function loadImage(src){let im=new Image();im.src=src;await im.decode();return im}
+async function add(files){
+ let target=doc
+ for(let f of Array.from(files).filter(f=>f.type.startsWith('image/'))){
+ let url=URL.createObjectURL(f)
+ try{let im=await loadImage(url),c=document.createElement('canvas'),scale=Math.min(1,1800/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale
+ let ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);target.pics.push(c.toDataURL('image/jpeg',.93))
+ }catch{say('图片读取失败，请用 JPG 或 PNG。')}finally{URL.revokeObjectURL(url)}
+ }
+ delete target.edit;if(target===doc){renderPics();update()}else save()
+}
+$('upload').onclick=()=>$('file').click()
+$('file').onchange=e=>{add(e.target.files);e.target.value=''}
+document.onpaste=e=>{if([...e.clipboardData.files].some(f=>f.type.startsWith('image/'))){e.preventDefault();add(e.clipboardData.files)}}
+document.ondragover=e=>e.preventDefault()
+document.ondrop=e=>{e.preventDefault();add(e.dataTransfer.files)}
+async function png(full){
+ if(lock)return;lock=true
+ try{
+ let title=label(),a=answers(),txt=full?$('notice').value:[title,'第'+group(qs)+'题',extra()].filter(Boolean).join('\n')
+ if(full&&!doc.inline&&a){
+  if(doc.edit==null&&(S.books[g].template||defaultTemplate).includes('{答案}'))txt=compose(true)
+  else txt+='\n\n'+answerTitle()+'\n'+a
+ }
+ let ims=await Promise.all(doc.pics.map(loadImage)),c=document.createElement('canvas'),x=c.getContext('2d'),lines=[],y=80
+ const font=(b)=>b?'bold 48px "PingFang SC",sans-serif':'36px "PingFang SC",sans-serif'
+ txt.split('\n').forEach((t,i)=>{let b=i===0||['参考答案','部分参考答案','重难点简析'].includes(t);x.font=font(b);let s=''
+ function push(){lines.push({s,y,b});y+=s?(b?80:60):28;s=''}
+ for(let ch of t){if(x.measureText(s+ch).width>932)push();s+=ch}push()})
+ let boxes=ims.map(im=>{let w=Math.min(940,im.width*2),h=w*im.height/im.width;y+=24;let top=y;y+=h;return {im,w,h,top}})
+ let h=Math.max(y+64,370),sc=Math.min(1,15500/h)
+ c.width=1080*sc;c.height=h*sc;x.scale(sc,sc);x.fillStyle='#eaf5ff';x.fillRect(0,0,1080,h);x.fillStyle='white';x.fillRect(26,26,1028,h-52);x.fillStyle='#0056a8';x.fillRect(26,26,1028,12);x.fillStyle='#36b7eb';x.fillRect(26,26,162,12);x.textBaseline='top'
+ for(let l of lines){if(l.s===divider){x.fillStyle='#85c7ec';x.fillRect(72,l.y+15,936,3);continue}x.font=font(l.b);x.fillStyle=l.b?'#004b9b':'#193551';x.fillText(l.s,72,l.y)}
+ for(let b of boxes)x.drawImage(b.im,(1080-b.w)/2,b.top,b.w,b.h)
+ const blob=await new Promise(r=>c.toBlob(r));if(!blob)throw Error()
+ download(blob,title+(full?'·家长群消息':'·答案讲解')+'.png');say('长图已导出')
+ }catch{say('导出失败，请减少图片后重试')}finally{lock=false}
+}
+$('ans').onclick=()=>png(false);$('poster').onclick=()=>png(true)
+$('backup').onclick=()=>download(new Blob([JSON.stringify(S)],{type:'application/json'}),'作业发群助手备份-'+new Date().toISOString().slice(0,10)+'.json')
+$('load').onclick=()=>$('json').click()
+$('json').onchange=async e=>{try{
+ let v=JSON.parse(await e.target.files[0].text())
+ if(!v.books||!v.days||!v.answers||!Object.hasOwn(v.books,v.last))throw Error()
+ for(let [k,b] of Object.entries(v.books)){if(!/^b[1-9]\d{0,6}$/.test(k)||typeof b.title!=='string'||typeof b.map!=='string'||(b.template!=null&&typeof b.template!=='string'))throw Error();parseMap(b.map)}
+ for(let [k,vv] of Object.entries(v.days))if(!Object.hasOwn(v.books,k)||!['q','k'].includes(vv.m)||!Array.isArray(vv.pics)||(vv.edit!=null&&typeof vv.edit!=='string')||typeof vv.r!=='string'||typeof vv.note!=='string'||!vv.pics.every(s=>s.startsWith('data:image/jpeg;base64,')))throw Error()
+ for(let [k,b] of Object.entries(v.answers))if(!Object.hasOwn(v.books,k)||!Object.values(b).every(a=>typeof a==='string'))throw Error()
+ if(confirm('备份会覆盖当前全部习题册的记录，确定恢复吗？')){S=v;g=S.last;init();say('已恢复备份')}
+ }catch{say('请选择由此工具导出的备份文件')}finally{e.target.value=''}}
+try{
+ let req=indexedDB.open('exam-workbook-notices-v1',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('daily')
+ req.onsuccess=()=>{db=req.result;let r=db.transaction('daily').objectStore('daily').get('all');r.onsuccess=()=>{if(r.result){S=r.result;g=S.last}init()};r.onerror=()=>{db=null;init();fail()}}
+ req.onerror=()=>{init();fail()}
+}catch{init();fail()}
+</script></html>
