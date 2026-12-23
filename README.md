@@ -81,4 +81,4 @@ python skills/exam-to-workbook/scripts/build.py sample.json preview.pdf
 
 ---
 
-小红书 **@孩孩小师** · [孩孩小师的教师工具箱](https://github.com/superkidult326/teacher-toolbox) · [看看语音登分](https://github.com/superkidult326/voice-gradebook)
+[小红书 **@孩孩小师**](https://www.xiaohongshu.com/user/profile/692581fc000000003702a719) · [孩孩小师的教师工具箱](https://github.com/superkidult326/teacher-toolbox) · [看看语音登分](https://github.com/superkidult326/voice-gradebook)
