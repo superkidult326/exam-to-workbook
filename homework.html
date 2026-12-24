@@ -41,9 +41,12 @@ aside .output{background:#e3f1ff;border-color:#9fc8ee;color:#123e6c}
 .pictures #thumbs img{background:#fff}
 aside>details.rule{margin-top:16px;border:1px solid var(--line);background:white;padding:12px 18px;border-radius:14px}
 @media(max-width:520px){aside .output{padding:0 13px 14px}.output>.bar:first-child{margin:0 -13px;padding:11px 13px}.output h2{font-size:16px}.output .actions button{font-size:14px;padding:7px 5px}}
+#archive{max-width:1120px;margin:28px auto;padding:0 20px}.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(235px,100%),1fr));gap:18px}.tiles section{padding:14px}.tiles img{width:100%;height:266px;object-fit:cover;object-position:top;cursor:zoom-in;border-radius:8px}.tiles b{display:block;margin:10px 0;overflow-wrap:anywhere}dialog{width:min(94vw,780px);border:0;border-radius:16px;color:inherit;padding:20px}dialog::backdrop{background:#06284899}dialog .bar{flex-wrap:wrap;gap:8px;position:sticky;top:-20px;background:white;padding:10px 0}#large{width:100%}#paper{white-space:pre-wrap;font:16px/2 system-ui;overflow-wrap:anywhere}.more{flex-wrap:wrap}.more button{flex:1;font-size:14px}#review{color:#9a4615;background:#fff4dc;padding:8px;border-radius:8px}
+#printCopy{display:none}
+@media print{body.printing>*:not(#printCopy){display:none!important}body.printing{background:white}body.printing #printCopy{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:12pt/2 system-ui;color:black}}
 </style>
 <header><div><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0056a8"/><path d="M9 12h22v15H19l-6 5v-5H9z" fill="white"/><path d="M14 19l4 4 8-8" stroke="#008cc9" stroke-width="2.6" fill="none"/></svg><b>作业发群助手</b><small id="saved">本地使用</small></div></header>
-<main><div>
+<main id="editor"><div>
 <section><div class="bar"><h2><span>01</span>今天练什么</h2></div>
 <div class="row sp"><select id="books" aria-label="习题册"></select><button id="newBook">＋ 新建</button><button id="rename" class="link">改名</button></div>
 <details class="sp" id="mapping"><summary id="mapTitle">设置知识点目录（可选）</summary>
@@ -59,7 +62,7 @@ aside>details.rule{margin-top:16px;border:1px solid var(--line);background:white
 <details class="rule" open><summary id="total"></summary><div id="list"></div></details></section>
 <section><div class="bar"><h2><span>02</span>参考答案 <small id="count"></small></h2><button class="link" id="batch">批量填写</button></div>
 <div id="bulk" class="sp" hidden><textarea id="seq" rows="3" placeholder="按顺序粘贴 ABCD、A B C D 或每行一个答案。用 * 跳过一题。"></textarea><div class="bar"><small>从当前范围第一题开始，覆盖对应答案。</small><button id="apply">填入</button></div></div>
-<div id="grid"></div><div class="hint">按题号自动记住答案。长答案也可直接填，按回车跳到下一题。</div></section>
+<div id="grid"></div><div class="hint">答案按题号自动保存。整册答案包含之前填过的题，空题留横线。</div><div class="row sp more"><button id="commitAnswers" class="primary">保存答案</button><button id="whole">整册答案</button></div></section>
 <section><h2><span>03</span>重难点简析与配图 <small>选填</small></h2>
 <textarea class="sp" id="note" rows="3" placeholder="例如：第 8 题，圈出题干中的关键词，再检查答案。"></textarea>
 <button class="sp" id="upload">＋ 添加答案截图或讲题图片</button><input type="file" id="file" accept="image/*" multiple hidden>
@@ -72,19 +75,22 @@ aside>details.rule{margin-top:16px;border:1px solid var(--line);background:white
 <div class="bar sp"><button id="default" class="link">恢复默认模板</button><div class="row"><button id="cancel">取消</button><button class="primary" id="use">保存并应用</button></div></div>
 </div>
 <div class="row sp"><label class="check"><input type="checkbox" id="names"> 展开知识点名称</label><label class="check"><input type="checkbox" id="inline" checked> 答案放入文案</label></div>
-<textarea id="notice" placeholder="输入知识点编号或正文题号后，文案会在这里生成。" class="sp" aria-label="家长群文案"></textarea>
+<div id="review" hidden>已保留手改内容，有改动未同步，请核对文案。</div><textarea id="notice" placeholder="输入知识点编号或正文题号后，文案会在这里生成。" class="sp" aria-label="家长群文案"></textarea>
 <div class="bar"><small id="status"></small><button class="link" id="previous" hidden>找回旧文案</button><button class="link" id="restore">重新生成</button></div>
 <div class="row actions sp"><button class="primary" id="copy">复制文案</button><button id="txt">保存 TXT</button></div>
 </div>
 <div class="output pictures"><div class="bar"><h2><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 5 6"/></svg>配图导出</h2><small id="num"></small></div><div id="thumbs" class="sp"></div>
 <div class="row actions sp"><button id="ans">答案讲解图</button><button id="poster">整条消息长图</button></div>
-<div class="hint" id="help"></div></div>
-<details class="rule"><summary>本机保存与备份</summary><p class="hint">答案按习题册和正文题号保存，每本册子保留一份当前草稿，修改日期不会清空内容。编辑文案后，调整范围、答案或讲解会重新生成文案。换电脑、移动文件或清理浏览器前请导出备份。</p><div class="row"><button id="backup">导出备份</button><button id="load">恢复备份</button><input type="file" id="json" accept=".json" hidden></div></details></aside></main><div id="toast" hidden role="status"></div>
+<div class="row sp more"><button id="storeImage">存入图册</button><button id="viewAlbum">图片存档</button></div><div class="hint" id="help"></div></div>
+<details class="rule"><summary>本机保存与备份</summary><p class="hint">答案按习题册和正文题号保存，每本册子保留一份当前草稿，修改日期不会清空内容。手改段落优先保留。整册答案汇总已录入的各次答案，备份包含图片存档。换电脑、移动文件或清理浏览器前请导出备份。</p><div class="row"><button id="backup">导出备份</button><button id="load">恢复备份</button><input type="file" id="json" accept=".json" hidden></div></details></aside></main>
+<div id="archive" hidden><div class="bar"><h2 id="albumTitle"></h2><button id="back">返回编辑</button></div><p id="stats"></p><div id="timeline"></div></div>
+<pre id="printCopy"></pre><dialog id="bookDialog"><div class="bar"><button id="bookTxt" class="primary">导出 TXT</button><button id="bookPrint">打印 / 存为 PDF</button><button id="closeBook">关闭</button></div><pre id="paper"></pre></dialog>
+<dialog id="viewer"><div class="bar"><button id="closeView">返回图册</button></div><img id="large" alt="存档大图"></dialog><div id="toast" hidden role="status"></div>
 <script>
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0'),arr=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i)
 let g='b1',S={books:{b1:{title:'今日练习',map:''}},days:{},answers:{}},db,key,qs=[],ks=[],doc,bank,tid,valid=false,lock=false
 function say(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tid);tid=setTimeout(()=>$('toast').hidden=true,3200)}
-function save(){S.last=g;if(!db)return;$('saved').textContent='正在保存…';try{const tx=db.transaction('daily','readwrite');tx.objectStore('daily').put(S,'all');tx.oncomplete=()=>$('saved').textContent='已保存到本机';tx.onabort=fail}catch{fail()}}
+function save(msg){S.last=g;if(!db){if(msg)say('仅保留在当前页面，请导出备份');return}$('saved').textContent='正在保存…';try{const tx=db.transaction('daily','readwrite');tx.objectStore('daily').put(S,'all');tx.oncomplete=()=>{$('saved').textContent='已保存到本机';if(msg)say(msg)};tx.onabort=()=>{fail();if(msg)say('保存失败，请导出备份')}}catch{fail();if(msg)say('保存失败，请导出备份')}}
 function fail(){$('saved').textContent='未保存，请导出备份'}
 function group(nums,format=String){let s=[];for(let i=0;i<nums.length;i++){let a=nums[i];while(nums[i+1]===nums[i]+1)i++;s.push(format(a)+(a===nums[i]?'':'—'+format(nums[i])))}return s.join('、')}
 let topics=[]
@@ -321,23 +327,128 @@ $('use').onclick=()=>{
  let text=$('template').value.trim()
  if(!text)return say('请填写文案模板')
  for(let [,name] of text.matchAll(/\{([^{}\n]+)\}/g))if(!tags.includes(name))return say('请检查字段：'+name)
+ if(doc.edit!=null&&!confirm('应用模板会重新生成当前文案，可用「找回旧文案」恢复。继续吗？'))return
  S.books[g].template=text
- if(doc.edit)doc.previousEdit=doc.edit;delete doc.edit
+ resetDraft()
  $('custom').hidden=true;update();say('当前习题册的模板已保存')
 }
-function update(keep=false){
- if(!keep)delete doc.edit
- else if(typeof doc.edit==='string'){
-  if(!doc.templateVersion){doc.previousEdit=doc.edit;delete doc.edit}
-  else if(doc.editDate)doc.edit=doc.edit.replace(doc.editDate,monthNum+'月'+dateNum+'日')
+function mergeDraft(){
+ const next=compose(),old=doc.generated
+ doc.generated=next
+ if(typeof doc.edit!=='string'||typeof old!=='string'||old===next)return
+ if(doc.edit===old){delete doc.edit;doc.review=false;return}
+ const before=old.split('\n'),after=next.split('\n'),lines=doc.edit.split('\n')
+ let i=0
+ while(i<before.length&&i<after.length&&before[i]===after[i])i++
+ while(before.length>i&&after.length>i&&before.at(-1)===after.at(-1)){before.pop();after.pop()}
+ const from=before.slice(i),to=after.slice(i)
+ function locate(block){
+  const hits=[]
+  lines.forEach((line,j)=>{if(block.every((s,k)=>lines[j+k]===s))hits.push(j)})
+  return hits.length===1?hits[0]:-1
  }
- doc.templateVersion=1;doc.editDate=monthNum+'月'+dateNum+'日'
+ if(!from.length){
+  if(i===old.split('\n').length){doc.edit+=('\n'+to.join('\n'));return}
+  let pos=locate([old.split('\n')[i]])
+  if(pos>=0){lines.splice(pos,0,...to);doc.edit=lines.join('\n');return}
+ }else{
+  const pos=locate(from)
+  if(pos>=0){lines.splice(pos,from.length,...to);doc.edit=lines.join('\n');return}
+ }
+ doc.review=true
+}
+function resetDraft(){
+ if(doc.edit!=null)doc.previousEdit=doc.edit
+ delete doc.edit;doc.review=false
+}
+function bookTitle(){return S.books[g].title}
+function bookText(){
+ const filled=Object.keys(bank).map(Number).filter(n=>Number.isInteger(n)&&n>0&&n<=9999&&bank[n])
+ const end=Math.max(0,...filled,...topics.map(k=>k.b))
+ const rows=[]
+ for(let i=1;i<=end;i+=5){
+  let row=[]
+  for(let j=i;j<=Math.min(end,i+4);j++)row.push(j+'. '+(bank[j]||'____'))
+  rows.push(row.join(row.some(x=>x.length>12)?'\n':'　　'))
+ }
+ return [bookTitle()+' · 整册参考答案','已填 '+filled.length+' 题　未填 '+(end-filled.length)+' 题'+(end?'　（第 1—'+end+' 题）':''),'',...rows].join('\n')
+}
+$('commitAnswers').onclick=()=>{
+ if(!valid)return
+ const msg=bookTitle()+' · 已保存本次 '+qs.filter(q=>bank[q]).length+' 题答案'
+ save(msg)
+}
+$('whole').onclick=()=>{
+ $('paper').textContent=bookText()
+ $('bookDialog').showModal()
+}
+$('bookTxt').onclick=()=>download(new Blob(['\ufeff'+bookText()],{type:'text/plain;charset=utf-8'}),bookTitle()+'·整册答案.txt')
+$('bookPrint').onclick=()=>{
+ $('printCopy').textContent=bookText()
+ $('bookDialog').close()
+ document.body.classList.add('printing')
+ window.print()
+}
+globalThis.addEventListener?.('afterprint',()=>document.body.classList.remove('printing'))
+$('closeBook').onclick=()=>$('bookDialog').close()
+function archiveDate(){
+ const now=new Date(),m=now.getMonth()+1
+ return (now.getFullYear()+(m===12&&monthNum===1?1:m===1&&monthNum===12?-1:0))+'-'+pad(monthNum)+'-'+pad(dateNum)
+}
+function asURL(blob){return new Promise((resolve,reject)=>{const f=new FileReader();f.onload=()=>resolve(f.result);f.onerror=reject;f.readAsDataURL(blob)})}
+async function backupData(){
+ const copy=structuredClone({...S,album:[]})
+ for(const item of [...(S.album||[])])copy.album.push({...item,image:await asURL(item.image)})
+ return JSON.stringify(copy)
+}
+function restoreAlbum(v){
+ if(v.album==null)return
+ if(!Array.isArray(v.album))throw Error()
+ for(const item of v.album){
+  if(!item||!['date','book','name','image'].every(k=>typeof item[k]==='string')||!item.image.startsWith('data:image/png;base64,'))throw Error()
+  item.image=new Blob([Uint8Array.from(atob(item.image.slice(22)),ch=>ch.charCodeAt(0))],{type:'image/png'})
+ }
+}
+let albumURLs=[]
+function clearURLs(){for(const url of albumURLs)URL.revokeObjectURL(url);albumURLs=[]}
+function gallery(){
+ clearURLs()
+ $('editor').hidden=true;$('archive').hidden=false
+ const items=(S.album||[]).filter(item=>item.book===g).sort((a,b)=>b.date.localeCompare(a.date))
+ const dates=[...new Set(items.map(item=>item.date))]
+ $('albumTitle').textContent=bookTitle()+' · 图片存档'
+ $('stats').textContent=items.length?'已记录 '+dates.length+' 天，共 '+items.length+' 张图片。点击图片可放大查看。':'还没有图片。导出配图或点击「存入图册」，就能在这里按日期查看。'
+ const host=$('timeline');host.replaceChildren()
+ for(const date of dates){
+  const heading=document.createElement('h3'),grid=document.createElement('div')
+  heading.textContent=date;grid.className='tiles';host.append(heading,grid)
+  for(const item of items.filter(x=>x.date===date)){
+   const card=document.createElement('section'),img=document.createElement('img'),title=document.createElement('b'),row=document.createElement('div')
+   img.src=URL.createObjectURL(item.image);albumURLs.push(img.src);img.alt=item.name;img.loading='lazy'
+   img.onclick=()=>{$('large').src=img.src;$('viewer').showModal()}
+   title.textContent=item.name;row.className='bar'
+   for(const [name,fn] of [['下载',()=>download(item.image,date+'·'+item.name+'.png')],['删除',()=>{if(confirm('删除这张存档图片？')){S.album=S.album.filter(x=>x!==item);save();gallery()}}]]){
+    let b=document.createElement('button');b.textContent=name;b.onclick=fn;row.append(b)
+   }
+   card.append(img,title,row);grid.append(card)
+  }
+ }
+}
+$('viewAlbum').onclick=()=>{gallery();window.scrollTo(0,0)}
+$('back').onclick=()=>{clearURLs();$('archive').hidden=true;$('editor').hidden=false;info()}
+$('closeView').onclick=()=>$('viewer').close()
+$('storeImage').onclick=()=>png(true,true)
+
+function update(keep=false){
+ if(valid)mergeDraft()
+ $('review').hidden=!doc.review
+ $('storeImage').disabled=$('commitAnswers').disabled=!valid
  $('previous').hidden=!doc.previousEdit
  let m=qs.filter(n=>bank[n]).length
  $('count').textContent=m+' / '+qs.length+' 题';$('ans').disabled=!valid||!(m||doc.pics.length||doc.note.trim())
  $('notice').value=valid?(doc.edit??compose()):''
  $('num').textContent=doc.pics.length+' 张附件'
- $('help').textContent='复制只含文字。答案讲解图包含所填答案、讲解和附件。整条消息长图包含文案、附件和未放入文案的答案。'
+ $('help').textContent='复制只含文字。答案讲解图包含所填答案、讲解和附件。导出自动存档。也可只将整条消息长图存入图册。'
  info();save()
 }
 function info(){let missing=qs.filter(n=>!bank[n]).length;$('status').textContent=$('notice').value.length+' 字'+(missing?' · '+missing+' 题未填答案':'');$('notice').style.height='auto';$('notice').style.height=Math.min(435,$('notice').scrollHeight+5)+'px'}
@@ -356,7 +467,7 @@ $('applyMap').onclick=()=>{
  try{let text=$('catalog').value.trim();if(/^知识点编号[\t,]/.test(text))text=normalizeRows(csvRows(text));parseMap(text)
  S.books[g].map=text
  if(doc.m==='k'){doc.r=group(qs);doc.m='q'}
- delete doc.edit;init();say(text?'已保存，可按知识点选择练习':'已清空目录')
+ init();say(text?'已保存，可按知识点选择练习':'已清空目录')
  }catch(e){$('mapMsg').style.color='';$('mapMsg').textContent=e.message}
 }
 $('mode').onchange=e=>{doc.m=e.target.value;doc.r=doc.m==='q'?group(qs):group(ks.map(k=>k.i),pad);$('range').value=doc.r;range();$('range').select()}
@@ -373,9 +484,9 @@ $('apply').onclick=()=>{
 }
 $('note').oninput=e=>{doc.note=e.target.value;update()}
 for(let k of ['names','inline'])$(k).onchange=e=>{doc[k]=e.target.checked;update()}
-$('notice').oninput=e=>{doc.edit=e.target.value;info();save()}
-$('previous').onclick=()=>{doc.edit=doc.previousEdit;delete doc.previousEdit;update(true)}
-$('restore').onclick=()=>update()
+$('notice').oninput=e=>{doc.edit=e.target.value;doc.review=false;$('review').hidden=true;info();save()}
+$('previous').onclick=()=>{doc.edit=doc.previousEdit;delete doc.previousEdit;doc.review=true;update(true)}
+$('restore').onclick=()=>{resetDraft();update()}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('notice').value);say('已复制文案')}catch{$('notice').select();say(document.execCommand('copy')?'已复制文案':'已选中文案，请手动复制')}}
 function download(blob,name){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 $('txt').onclick=()=>download(new Blob(['\uFEFF',$('notice').value],{type:'text/plain;charset=utf-8'}),label()+'.txt')
@@ -392,16 +503,17 @@ async function add(files){
  let ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);target.pics.push(c.toDataURL('image/jpeg',.93))
  }catch{say('图片读取失败，请用 JPG 或 PNG。')}finally{URL.revokeObjectURL(url)}
  }
- delete target.edit;if(target===doc){renderPics();update()}else save()
+ if(target===doc){renderPics();update()}else save()
 }
 $('upload').onclick=()=>$('file').click()
 $('file').onchange=e=>{add(e.target.files);e.target.value=''}
 document.onpaste=e=>{if([...e.clipboardData.files].some(f=>f.type.startsWith('image/'))){e.preventDefault();add(e.clipboardData.files)}}
 document.ondragover=e=>e.preventDefault()
 document.ondrop=e=>{e.preventDefault();add(e.dataTransfer.files)}
-async function png(full){
+async function png(full,onlyStore=false){
  if(lock)return;lock=true
  try{
+ const item={date:archiveDate(),book:g,name:(full?'家长群消息':'答案讲解')+' · 第'+group(qs)+'题'}
  let title=label(),a=answers(),txt=full?$('notice').value:[title,'第'+group(qs)+'题',extra()].filter(Boolean).join('\n')
  if(full&&!doc.inline&&a){
   if(doc.edit==null&&(S.books[g].template||defaultTemplate).includes('{答案}'))txt=compose(true)
@@ -418,11 +530,16 @@ async function png(full){
  for(let l of lines){if(l.s===divider){x.fillStyle='#85c7ec';x.fillRect(72,l.y+15,936,3);continue}x.font=font(l.b);x.fillStyle=l.b?'#004b9b':'#193551';x.fillText(l.s,72,l.y)}
  for(let b of boxes)x.drawImage(b.im,(1080-b.w)/2,b.top,b.w,b.h)
  const blob=await new Promise(r=>c.toBlob(r));if(!blob)throw Error()
- download(blob,title+(full?'·家长群消息':'·答案讲解')+'.png');say('长图已导出')
+ if(!onlyStore)download(blob,title+(full?'·家长群消息':'·答案讲解')+'.png')
+ const album=S.album??=[]
+ for(const other of album)if(other.date===item.date&&other.book===item.book&&other.name===item.name&&other.image.size===blob.size&&await asURL(other.image)===await asURL(blob))return say(onlyStore?'这张图已在图册中':'已导出，图册中已有这张图')
+ album.unshift({...item,image:blob})
+ if($('archive').hidden===false)gallery()
+ save(onlyStore?'已存入图册':'长图已导出并存档')
  }catch{say('导出失败，请减少图片后重试')}finally{lock=false}
 }
 $('ans').onclick=()=>png(false);$('poster').onclick=()=>png(true)
-$('backup').onclick=()=>download(new Blob([JSON.stringify(S)],{type:'application/json'}),'作业发群助手备份-'+new Date().toISOString().slice(0,10)+'.json')
+$('backup').onclick=async()=>download(new Blob([await backupData()],{type:'application/json'}),'作业发群助手备份-'+new Date().toISOString().slice(0,10)+'.json')
 $('load').onclick=()=>$('json').click()
 $('json').onchange=async e=>{try{
  let v=JSON.parse(await e.target.files[0].text())
@@ -430,6 +547,7 @@ $('json').onchange=async e=>{try{
  for(let [k,b] of Object.entries(v.books)){if(!/^b[1-9]\d{0,6}$/.test(k)||typeof b.title!=='string'||typeof b.map!=='string'||(b.template!=null&&typeof b.template!=='string'))throw Error();parseMap(b.map)}
  for(let [k,vv] of Object.entries(v.days))if(!Object.hasOwn(v.books,k)||!['q','k'].includes(vv.m)||!Array.isArray(vv.pics)||(vv.edit!=null&&typeof vv.edit!=='string')||typeof vv.r!=='string'||typeof vv.note!=='string'||!vv.pics.every(s=>s.startsWith('data:image/jpeg;base64,')))throw Error()
  for(let [k,b] of Object.entries(v.answers))if(!Object.hasOwn(v.books,k)||!Object.values(b).every(a=>typeof a==='string'))throw Error()
+ restoreAlbum(v)
  if(confirm('备份会覆盖当前全部习题册的记录，确定恢复吗？')){S=v;g=S.last;init();say('已恢复备份')}
  }catch{say('请选择由此工具导出的备份文件')}finally{e.target.value=''}}
 try{
