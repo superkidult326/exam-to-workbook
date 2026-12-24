@@ -25,7 +25,7 @@
 
 ## 作业发群助手
 
-[下载作业发群助手](https://github.com/superkidult326/exam-to-workbook/releases/download/homework-v1.0.2/homework.html) · [查看 HTML 源码](homework.html)
+[下载作业发群助手](https://github.com/superkidult326/exam-to-workbook/releases/download/homework-v1.1.0/homework.html) · [查看 HTML 源码](homework.html)
 
 把 `homework.html` 保存到电脑，用浏览器打开即可离线使用，无需安装 Codex。任何学科都能用。
 
