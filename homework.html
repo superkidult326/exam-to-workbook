@@ -10,6 +10,37 @@ header>div{height:76px}header svg{flex:none}header b{letter-spacing:0}header sma
 #custom{background:#f7fbff;padding:12px;border-radius:10px}#template{font-size:14px;line-height:1.65;padding:9px}#custom .bar{flex-wrap:wrap;gap:5px}#custom button{font-size:13px}
 #downloads{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#downloads button{font-size:13px;padding:6px 10px}
 #catalog{margin:9px 0}#mapMsg{overflow-wrap:anywhere}#applyMap{font-size:14px}#mapping summary{font-weight:600}#fields button{padding:4px 7px}
+
+/* Separate the two outputs from the white input panels. */
+aside{min-width:0;background:transparent;border:0;box-shadow:none;padding:0}
+aside .output{border:1px solid;border-radius:18px;overflow:hidden;padding:0 20px 18px}
+aside .output+.output{margin-top:16px}
+.output>.bar:first-child{margin:0 -20px;padding:13px 20px;min-height:55px}
+.output h2{font-size:17px;gap:9px}
+.output svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.output .sp{margin-top:12px}
+.output .bar{flex-wrap:wrap;gap:6px}
+.output .row{flex-wrap:wrap}
+.output .actions button{min-height:42px}
+aside .output{background:#e3f1ff;border-color:#9fc8ee;color:#123e6c}
+.output>.bar:first-child{background:#104e8f;color:#fff}
+.message #settings{background:transparent;color:#fff;border:1px solid #ffffff75;padding:4px 10px;border-radius:8px}
+.message #settings:hover{background:#ffffff21}
+.message #notice{background:#fff;border:1px solid #b1d1ee;color:#183552;min-height:202px}
+.message #notice::placeholder{color:#57738f;opacity:1}
+.message #notice+.bar{margin-top:4px}
+.message #status{color:#385b7e}
+.message #restore,.message #previous{background:transparent}
+.message #txt{border-color:#8fbbe6;color:#104e8f}
+.pictures #num{color:#fff}
+.pictures #help{color:#385b7e}
+.pictures button{background:#fff;border-color:#8fbbe6;color:#104e8f}
+.pictures #poster,.message #copy{background:#104e8f;border-color:#104e8f;color:#fff}
+.pictures #ans:not(:disabled):hover,.message #txt:not(:disabled):hover{background:#f2f9ff}
+.pictures #poster:not(:disabled):hover,.message #copy:not(:disabled):hover{background:#073c75}
+.pictures #thumbs img{background:#fff}
+aside>details.rule{margin-top:16px;border:1px solid var(--line);background:white;padding:12px 18px;border-radius:14px}
+@media(max-width:520px){aside .output{padding:0 13px 14px}.output>.bar:first-child{margin:0 -13px;padding:11px 13px}.output h2{font-size:16px}.output .actions button{font-size:14px;padding:7px 5px}}
 </style>
 <header><div><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0056a8"/><path d="M9 12h22v15H19l-6 5v-5H9z" fill="white"/><path d="M14 19l4 4 8-8" stroke="#008cc9" stroke-width="2.6" fill="none"/></svg><b>作业发群助手</b><small id="saved">本地使用</small></div></header>
 <main><div>
@@ -33,7 +64,7 @@ header>div{height:76px}header svg{flex:none}header b{letter-spacing:0}header sma
 <textarea class="sp" id="note" rows="3" placeholder="例如：第 8 题，圈出题干中的关键词，再检查答案。"></textarea>
 <button class="sp" id="upload">＋ 添加答案截图或讲题图片</button><input type="file" id="file" accept="image/*" multiple hidden>
 <div id="pics" class="sp"></div><div class="hint">支持直接粘贴截图或拖入多张图片。点击缩略图可移除。</div></section>
-</div><aside><div class="bar"><h2>家长群文案</h2><button class="link" id="settings">设置模板</button></div>
+</div><aside><div class="output message"><div class="bar"><h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 8h10M7 13h6"/></svg>家长群文案</h2><button class="link" id="settings">设置模板</button></div>
 <div id="custom" class="sp" hidden>
 <b>文案模板</b><div class="hint">当前习题册单独保存。点击下方字段插入光标处，发布时自动替换。没有答案或简析时，对应段落自动隐藏。</div>
 <div id="fields"></div>
@@ -44,7 +75,8 @@ header>div{height:76px}header svg{flex:none}header b{letter-spacing:0}header sma
 <textarea id="notice" placeholder="输入知识点编号或正文题号后，文案会在这里生成。" class="sp" aria-label="家长群文案"></textarea>
 <div class="bar"><small id="status"></small><button class="link" id="previous" hidden>找回旧文案</button><button class="link" id="restore">重新生成</button></div>
 <div class="row actions sp"><button class="primary" id="copy">复制文案</button><button id="txt">保存 TXT</button></div>
-<div class="rule"><div class="bar"><b>配图导出</b><small id="num"></small></div><div id="thumbs" class="sp"></div>
+</div>
+<div class="output pictures"><div class="bar"><h2><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 5 6"/></svg>配图导出</h2><small id="num"></small></div><div id="thumbs" class="sp"></div>
 <div class="row actions sp"><button id="ans">答案讲解图</button><button id="poster">整条消息长图</button></div>
 <div class="hint" id="help"></div></div>
 <details class="rule"><summary>本机保存与备份</summary><p class="hint">答案按习题册和正文题号保存，每本册子保留一份当前草稿，修改日期不会清空内容。编辑文案后，调整范围、答案或讲解会重新生成文案。换电脑、移动文件或清理浏览器前请导出备份。</p><div class="row"><button id="backup">导出备份</button><button id="load">恢复备份</button><input type="file" id="json" accept=".json" hidden></div></details></aside></main><div id="toast" hidden role="status"></div>
